@@ -1,4 +1,4 @@
-module libary-yh-go
+module github.com/DesolateYH/libary-yh-go
 
 go 1.19
 

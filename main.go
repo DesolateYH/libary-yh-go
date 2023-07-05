@@ -3,8 +3,8 @@ package main
 import (
 	"context"
 	"fmt"
+	"github.com/DesolateYH/libary-yh-go/client"
 	"github.com/pkg/errors"
-	"libary-yh-go/client"
 )
 
 func main() {
