@@ -3,7 +3,6 @@ package client
 import (
 	"cloud.google.com/go/spanner"
 	"context"
-	"github.com/AfterShip/gopkg/storage/spannerx"
 	"github.com/pkg/errors"
 	"google.golang.org/api/option"
 )
@@ -12,10 +11,10 @@ var (
 	FailToNewSpannerClientError = errors.New("failed to init spanner client")
 )
 
-func NewSpannerClient(ctx context.Context, database string) (*spannerx.Client, error) {
+func NewSpannerClient(ctx context.Context, database string) (*spanner.Client, error) {
 	// init spanner client
 	var spannerOpts []option.ClientOption
-	spannerCli, err := spannerx.NewClient(ctx, database, spannerOpts...)
+	spannerCli, err := spanner.NewClient(ctx, database, spannerOpts...)
 	if err != nil {
 		return nil, FailToNewSpannerClientError
 	}

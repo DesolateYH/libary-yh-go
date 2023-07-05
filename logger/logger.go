@@ -1,18 +1,28 @@
 package logger
 
-import "github.com/AfterShip/gopkg/log"
+import (
+	"go.uber.org/zap"
+)
 
-var _logger *log.Logger
+var _logger *zap.Logger
 
-func Init(loglevel string) error {
-	var err error
-	_logger, err = log.NewLogger(loglevel, "json", log.DefaultSamplingConfig())
-	return err
+func SyncLog() {
+	if _logger != nil {
+		err := _logger.Sync()
+		if err != nil {
+			panic(err)
+		}
+	}
 }
 
-func Get() *log.Logger {
-	if _logger != nil {
-		return _logger
+func init() {
+	logger, err := zap.NewProduction()
+	if err != nil {
+		panic(err)
 	}
-	return log.GlobalLogger()
+	_logger = logger
+}
+
+func Get() *zap.Logger {
+	return _logger
 }
