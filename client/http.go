@@ -1,6 +1,8 @@
 package client
 
-import "github.com/valyala/fasthttp"
+import (
+	"github.com/valyala/fasthttp"
+)
 
 func MakeRequest(method string, url string, headers map[string]string, body []byte) ([]byte, error) {
 	req := fasthttp.AcquireRequest()
