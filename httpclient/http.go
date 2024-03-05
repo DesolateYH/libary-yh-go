@@ -1,10 +1,10 @@
-package client
+package httpclient
 
 import (
 	"github.com/valyala/fasthttp"
 )
 
-func MakeRequest(method string, url string, headers map[string]string, body []byte) ([]byte, error) {
+func MakeRequest(method string, url string, headers map[string]string, body []byte) (int, []byte, error) {
 	req := fasthttp.AcquireRequest()
 	defer fasthttp.ReleaseRequest(req)
 
@@ -21,8 +21,8 @@ func MakeRequest(method string, url string, headers map[string]string, body []by
 	req.SetBody(body)
 
 	if err := fasthttp.Do(req, resp); err != nil {
-		return nil, err
+		return 0, nil, err
 	}
 
-	return resp.Body(), nil
+	return resp.StatusCode(), resp.Body(), nil
 }

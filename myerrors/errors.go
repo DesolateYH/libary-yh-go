@@ -18,7 +18,7 @@ func (e *MyError) Error() string {
 	return fmt.Sprintf("%s (code %d)\n%s", e.message, e.code, strings.Join(e.stack, "\n"))
 }
 
-func NewMyError(message string, code int) error {
+func NewMyError(code int, message string) error {
 	stack := getCallers()
 	return &MyError{
 		message: message,
