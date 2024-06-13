@@ -1,6 +1,7 @@
 package myerrors
 
 import (
+	"context"
 	"fmt"
 	"runtime"
 	"strconv"
@@ -8,31 +9,34 @@ import (
 )
 
 type MyError struct {
-	message string
-	stack   []string
-	code    int
-	inner   error
+	message    string
+	stack      []string
+	additional map[string]any
+
+	ctx context.Context
 }
 
 func (e *MyError) Error() string {
-	return fmt.Sprintf("%s (code %d)\n%s", e.message, e.code, strings.Join(e.stack, "\n"))
+	return fmt.Sprintf("--- err begin\n %s \n %s \n--- err end", e.message, strings.Join(e.stack, "\n"))
 }
 
-func NewMyError(code int, message string) error {
-	stack := getCallers()
-	return &MyError{
-		message: message,
-		code:    code,
-		stack:   stack,
-	}
+func (e *MyError) WithCtx(ctx context.Context) *MyError {
+	e.ctx = ctx
+	return e
 }
 
-func (e *MyError) WrapMyError(err error, message string) error {
+func (e *MyError) WithAdditional(key string, value any) *MyError {
+	e.additional[key] = value
+	return e
+}
+
+func NewMyError(message string) *MyError {
+	var stack = getCallers()
 	return &MyError{
-		message: message,
-		code:    e.code,
-		stack:   e.stack,
-		inner:   err,
+		message:    message,
+		stack:      stack,
+		additional: make(map[string]any),
+		ctx:        nil,
 	}
 }
 

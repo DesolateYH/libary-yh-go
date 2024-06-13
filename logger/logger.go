@@ -1,10 +1,16 @@
 package logger
 
 import (
+	"context"
+	"github.com/DesolateYH/libary-yh-go/consts"
 	"go.uber.org/zap"
 )
 
-var _logger *zap.Logger
+type WarpLogger struct {
+	*zap.Logger
+}
+
+var _logger *WarpLogger
 
 func SyncLog() {
 	if _logger != nil {
@@ -20,9 +26,17 @@ func init() {
 	if err != nil {
 		panic(err)
 	}
-	_logger = logger
+	_logger = &WarpLogger{
+		Logger: logger,
+	}
 }
 
-func Get() *zap.Logger {
+func Get() *WarpLogger {
 	return _logger
+}
+
+func (w *WarpLogger) ErrorCtx(ctx context.Context, msg string, fields ...zap.Field) {
+	traceID := ctx.Value(consts.TraceID)
+	fields = append(fields, zap.String("trace_id", traceID.(string)))
+	w.Error(msg, fields...)
 }
